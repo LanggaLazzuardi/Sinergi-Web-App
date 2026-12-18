@@ -1,6 +1,6 @@
 <footer class="bg-white border-top border-light-subtle">
   <div class="container py-5">
-    <div class="row gy-4 gx-lg-5">
+    <div class="row gy-4 gx-lg-5 justify-content-between">
       <!-- Kolom 1: Logo & Deskripsi Singkat -->
       <div class="col-12 col-md-6 col-lg-4">
         <a
@@ -12,7 +12,7 @@
             alt="Logo SINERGI"
             width="36"
             height="36"
-            class="rounded object-fit-cover"
+            class="rounded object-fit-cover flex-shrink-0"
           />
           <div class="lh-1">
             <span
@@ -34,13 +34,12 @@
           class="text-secondary small mb-0 pe-lg-4"
           style="line-height: 1.7"
         >
-          Sanggar pembelajaran konversi energi, gaya, dan inovasi untuk
-          pelajar.
+          Sanggar pembelajaran konversi energi, gaya, dan inovasi untuk pelajar.
         </p>
       </div>
 
       <!-- Kolom 2: Kontak Resmi -->
-      <div class="col-12 col-sm-6 col-lg-3">
+      <div class="col-12 col-sm-6 col-lg-4">
         <h6
           class="fw-bold text-uppercase text-dark mb-3"
           style="font-size: 12px; letter-spacing: 0.08em"
@@ -52,29 +51,19 @@
         >
           <li>[Alamat lengkap sanggar]</li>
           <li>[Nomor telepon sanggar]</li>
-          <li>[Nomor WhatsApp resmi]</li>
-          <li>sinergikonversienergi@gmail.com</li>
+          <li>
+            <a
+              href="mailto:sinergikonversienergi@gmail.com"
+              class="text-secondary text-decoration-none"
+            >
+              sinergikonversienergi@gmail.com
+            </a>
+          </li>
         </ul>
       </div>
 
-      <!-- Kolom 3: Jam Layanan -->
+      <!-- Kolom 3: Halaman -->
       <div class="col-12 col-sm-6 col-lg-3">
-        <h6
-          class="fw-bold text-uppercase text-dark mb-3"
-          style="font-size: 12px; letter-spacing: 0.08em"
-        >
-          Jam Layanan
-        </h6>
-        <ul
-          class="list-unstyled text-secondary small d-flex flex-column gap-2 mb-0"
-        >
-          <li style="line-height: 1.6">Senin – Jumat, 08.00–16.00 WIB</li>
-          <li>Sabtu, 08.00–12.00 WIB</li>
-        </ul>
-      </div>
-
-      <!-- Kolom 4: Halaman -->
-      <div class="col-12 col-sm-6 col-lg-2">
         <h6
           class="fw-bold text-uppercase text-dark mb-3"
           style="font-size: 12px; letter-spacing: 0.08em"
@@ -83,16 +72,34 @@
         </h6>
         <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
           <li>
-            <a href="{{ route('home') }}#beranda" class="text-secondary text-decoration-none">Beranda</a>
+            <a
+              href="{{ route('home') }}#beranda"
+              class="text-secondary text-decoration-none"
+            >
+              Beranda
+            </a>
           </li>
           <li>
-            <a href="{{ route('inovasi') }}" class="text-secondary text-decoration-none">Inovasi</a>
+            <a
+              href="{{ route('inovasi') }}"
+              class="text-secondary text-decoration-none"
+            >
+              Produk
+            </a>
           </li>
           <li>
-            <a href="{{ route('pelatihan') }}" class="text-secondary text-decoration-none">Pelatihan</a>
+            <a
+              href="{{ route('pelatihan') }}"
+              class="text-secondary text-decoration-none"
+            >
+              Pelatihan
+            </a>
           </li>
           <li>
-            <a href="{{ route('prestasiAlumni') }}" class="text-secondary text-decoration-none">
+            <a
+              href="{{ route('prestasiAlumni') }}"
+              class="text-secondary text-decoration-none"
+            >
               Prestasi &amp; Alumni
             </a>
           </li>

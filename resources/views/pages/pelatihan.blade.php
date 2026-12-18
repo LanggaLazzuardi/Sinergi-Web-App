@@ -2,24 +2,77 @@
 
 @section('title', 'Pelatihan - Sinergi Sanggar Konversi Energi')
 
+@php
+  $pelatihanList = [
+      [
+          'id' => 'dasar-konversi-energi',
+          'judul' => 'Dasar Konversi Energi',
+          'tanggal_badge' => ['hari' => '10', 'bulan_tahun' => 'JAN 2027'],
+          'tanggal' => 'Mulai 10 Januari 2027',
+          'waktu' => 'Sabtu, 10.00–12.00 WIB',
+          'tempat' => 'Lab Energi & Workshop SINERGI',
+          'durasi' => '8 pertemuan',
+          'peserta' => 'Pelajar SMP & SMA',
+          'deskripsi_singkat' => 'Pengenalan sel surya, generator, dan rangkaian sederhana untuk pemula.',
+          'deskripsi_lengkap' => 'Program pengenalan komprehensif mengenai prinsip dasar konversi energi, pengukuran tegangan/arus, perancangan rangkaian kelistrikan dasar, serta praktik perakitan modul sel surya dan generator mini untuk pemula.',
+      ],
+      [
+          'id' => 'robotika-mikrokontroler',
+          'judul' => 'Robotika & Mikrokontroler',
+          'tanggal_badge' => ['hari' => '16', 'bulan_tahun' => 'JAN 2027'],
+          'tanggal' => 'Mulai 16 Januari 2027',
+          'waktu' => 'Sabtu, 13.00–15.30 WIB',
+          'tempat' => 'Ruang Praktik Elektronika & IoT SINERGI',
+          'durasi' => '10 pertemuan',
+          'peserta' => 'Kelas lanjutan',
+          'deskripsi_singkat' => 'Membuat sistem otomatis yang membaca sensor dan mengatur energi secara efisien.',
+          'deskripsi_lengkap' => 'Kelas lanjutan yang membahas pemrograman mikrokontroler, pembacaan sensor lingkungan/energi, kendali aktuator, serta perancangan sistem otomasi dan manajemen daya efisien.',
+      ],
+      [
+          'id' => 'energi-surya-angin',
+          'judul' => 'Energi Surya & Angin',
+          'tanggal_badge' => ['hari' => '23', 'bulan_tahun' => 'JAN 2027'],
+          'tanggal' => 'Mulai 23 Januari 2027',
+          'waktu' => 'Minggu, 08.00–11.00 WIB',
+          'tempat' => 'Area Uji Terbuka & Bengkel SINERGI',
+          'durasi' => '6 pertemuan',
+          'peserta' => 'Umum',
+          'deskripsi_singkat' => 'Merancang pembangkit mini surya dan kincir angin, lalu mengujinya di area terbuka.',
+          'deskripsi_lengkap' => 'Pelatihan praktik perancangan dan pengujian prototipe pembangkit listrik tenaga surya (PLTS) skala kecil serta turbin angin mini, lengkap dengan analisis performa daya di area terbuka.',
+      ],
+      [
+          'id' => 'desain-prototipe-inovasi',
+          'judul' => 'Desain Prototipe Inovasi',
+          'tanggal_badge' => ['hari' => '30', 'bulan_tahun' => 'JAN 2027'],
+          'tanggal' => 'Mulai 30 Januari 2027',
+          'waktu' => 'Sabtu, 09.00–12.00 WIB',
+          'tempat' => 'Studio Desain & Inkubasi Karya SINERGI',
+          'durasi' => '12 pertemuan',
+          'peserta' => 'Pelajar & Umum',
+          'deskripsi_singkat' => 'Dari ide ke produk: sketsa, pemilihan bahan, hingga presentasi karya di akhir program.',
+          'deskripsi_lengkap' => 'Pendampingan penuh mengubah gagasan menjadi prototipe siap uji dan presentasi—mencakup identifikasi masalah, pembuatan sketsa/desain, pemilihan material, perakitan, hingga pitching karya.',
+      ],
+  ];
+@endphp
+
 @push('styles')
   <style>
-    .program-row {
-      cursor: pointer;
-      transition: background-color 0.2s ease;
+    .program-card {
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .program-row:hover {
-      background-color: #f8fbff;
+    .program-card:hover {
+      border-color: #cfe2ff !important;
+      background-color: #fbfdff;
     }
   </style>
 @endpush
 
 @section('content')
-  <!-- Pendaftaran Pelatihan -->
+  <!-- Katalog Pelatihan -->
   <section class="py-5">
     <div class="container">
-      <!-- Header Kiri Atas -->
+      <!-- Header -->
       <div class="mb-5">
         <span
           class="badge rounded-pill text-primary bg-primary-subtle px-3 py-2 mb-3 fw-semibold"
@@ -27,294 +80,252 @@
           Pelatihan
         </span>
         <h1 class="fw-bold hero-title text-dark mb-2">
-          Pendaftaran pelatihan.
+          Katalog Pelatihan.
         </h1>
         <p class="text-secondary mb-0">
-          Pilih program yang sesuai dengan minat Anda, lalu isi formulir
-          pendaftaran di sebelah kanan.
+          Klik <strong>Detail Pelatihan</strong> untuk melihat informasi tempat pelaksanaan dan membuka formulir pendaftaran.
         </p>
       </div>
 
-      <div class="row gy-5 gx-lg-5 align-items-start">
-        <!-- Daftar Program Pelatihan -->
-        <div class="col-lg-7">
-          <div
-            class="d-flex align-items-start gap-3 pb-4 mb-4 border-bottom border-light-subtle program-row rounded-3 p-2"
-            data-program="Dasar Konversi Energi"
-          >
-            <div
-              class="bg-primary-subtle text-primary rounded-3 px-3 py-2 text-center flex-shrink-0"
-              style="min-width: 72px"
-            >
-              <div class="fw-bold fs-4 lh-1">10</div>
-              <div
-                class="fw-semibold text-uppercase mt-1"
-                style="font-size: 10px; letter-spacing: 0.05em"
-              >
-                JAN 2027
-              </div>
-            </div>
+      <!-- Daftar Katalog Pelatihan -->
+      <div class="row g-4">
+        @foreach ($pelatihanList as $program)
+          <div class="col-12 col-md-6">
+            <div class="card h-100 rounded-1 border border-light-subtle shadow-none p-4 program-card">
+              <div class="d-flex align-items-start gap-3 h-100">
+                <div
+                  class="bg-primary-subtle text-primary rounded-3 px-3 py-2 text-center flex-shrink-0"
+                  style="min-width: 72px"
+                >
+                  <div class="fw-bold fs-4 lh-1">{{ $program['tanggal_badge']['hari'] }}</div>
+                  <div
+                    class="fw-semibold text-uppercase mt-1"
+                    style="font-size: 10px; letter-spacing: 0.05em"
+                  >
+                    {{ $program['tanggal_badge']['bulan_tahun'] }}
+                  </div>
+                </div>
 
-            <div class="flex-grow-1">
-              <h5 class="fw-bold text-dark mb-1">Dasar Konversi Energi</h5>
-              <p class="text-secondary small mb-2" style="line-height: 1.6">
-                Pengenalan sel surya, generator, dan rangkaian sederhana untuk
-                pemula.
-              </p>
-              <div
-                class="d-flex flex-wrap align-items-center gap-3 text-success fw-medium"
-                style="font-size: 12px"
-              >
-                <span>&bull; Sabtu, 10.00&ndash;12.00 WIB</span>
-                <span>&bull; 8 pertemuan</span>
-              </div>
-              <div
-                class="text-success fw-medium mt-1"
-                style="font-size: 12px"
-              >
-                &bull; Pelajar SMP &amp; SMA
+                <div class="flex-grow-1 d-flex flex-column h-100">
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                    <h5 class="fw-bold text-dark mb-0">{{ $program['judul'] }}</h5>
+                    <span class="badge rounded-pill bg-success-subtle text-success px-3 py-1 fw-medium">
+                      {{ $program['peserta'] }}
+                    </span>
+                  </div>
+
+                  <p class="text-secondary small mb-3" style="line-height: 1.6">
+                    {{ $program['deskripsi_singkat'] }}
+                  </p>
+
+                  <div
+                    class="d-flex flex-wrap align-items-center gap-3 text-secondary small mb-4"
+                    style="font-size: 12px"
+                  >
+                    <span>
+                      <i class="bi bi-calendar3 text-primary me-1"></i>{{ $program['tanggal'] }}
+                    </span>
+                    <span>
+                      <i class="bi bi-clock text-primary me-1"></i>{{ $program['waktu'] }}
+                    </span>
+                  </div>
+
+                  <div class="mt-auto">
+                    <button
+                      type="button"
+                      class="btn btn-outline-primary btn-sm fw-medium px-3 py-2 rounded-2 d-inline-flex align-items-center gap-1"
+                      data-bs-toggle="modal"
+                      data-bs-target="#detailPelatihan-{{ $program['id'] }}"
+                    >
+                      <span>Detail Pelatihan</span>
+                      <i class="bi bi-arrow-right"></i>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+        @endforeach
+      </div>
+    </div>
+  </section>
 
-          <div
-            class="d-flex align-items-start gap-3 pb-4 mb-4 border-bottom border-light-subtle program-row rounded-3 p-2"
-            data-program="Robotika & Mikrokontroler"
-          >
-            <div
-              class="bg-primary-subtle text-primary rounded-3 px-3 py-2 text-center flex-shrink-0"
-              style="min-width: 72px"
-            >
-              <div class="fw-bold fs-4 lh-1">16</div>
-              <div
-                class="fw-semibold text-uppercase mt-1"
-                style="font-size: 10px; letter-spacing: 0.05em"
-              >
-                JAN 2027
-              </div>
+  <!-- Modal Detail Pelatihan (Informasi Tempat + Form Pendaftaran) -->
+  @foreach ($pelatihanList as $program)
+    <div class="modal fade" id="detailPelatihan-{{ $program['id'] }}" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content rounded-4 border-0 shadow">
+          <div class="modal-header border-bottom border-light-subtle px-4 py-3">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <h5 class="modal-title fw-bold text-dark mb-0">{{ $program['judul'] }}</h5>
+              <span class="badge rounded-pill bg-success-subtle text-success px-3 py-1 fw-medium">
+                {{ $program['peserta'] }}
+              </span>
             </div>
-
-            <div class="flex-grow-1">
-              <h5 class="fw-bold text-dark mb-1">
-                Robotika &amp; Mikrokontroler
-              </h5>
-              <p class="text-secondary small mb-2" style="line-height: 1.6">
-                Membuat sistem otomatis yang membaca sensor dan mengatur
-                energi secara efisien.
-              </p>
-              <div
-                class="d-flex flex-wrap align-items-center gap-3 text-success fw-medium"
-                style="font-size: 12px"
-              >
-                <span>&bull; Sabtu, 13.00&ndash;15.30 WIB</span>
-                <span>&bull; 10 pertemuan</span>
-                <span>&bull; Kelas lanjutan</span>
-              </div>
-            </div>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Tutup"
+            ></button>
           </div>
 
-          <div
-            class="d-flex align-items-start gap-3 pb-4 mb-4 border-bottom border-light-subtle program-row rounded-3 p-2"
-            data-program="Energi Surya & Angin"
-          >
-            <div
-              class="bg-primary-subtle text-primary rounded-3 px-3 py-2 text-center flex-shrink-0"
-              style="min-width: 72px"
-            >
-              <div class="fw-bold fs-4 lh-1">23</div>
-              <div
-                class="fw-semibold text-uppercase mt-1"
-                style="font-size: 10px; letter-spacing: 0.05em"
-              >
-                JAN 2027
-              </div>
-            </div>
-
-            <div class="flex-grow-1">
-              <h5 class="fw-bold text-dark mb-1">Energi Surya &amp; Angin</h5>
-              <p class="text-secondary small mb-2" style="line-height: 1.6">
-                Merancang pembangkit mini surya dan kincir angin, lalu
-                mengujinya di area terbuka.
+          <div class="modal-body p-4">
+            <!-- Informasi Tempat & Jadwal -->
+            <div class="mb-4">
+              <p class="text-secondary small mb-3" style="line-height: 1.7">
+                {{ $program['deskripsi_lengkap'] }}
               </p>
-              <div
-                class="d-flex flex-wrap align-items-center gap-3 text-success fw-medium"
-                style="font-size: 12px"
-              >
-                <span>&bull; Minggu, 08.00&ndash;11.00 WIB</span>
-                <span>&bull; 6 pertemuan</span>
-                <span>&bull; Umum</span>
+
+              <div class="bg-light rounded-3 p-3 p-md-4 border border-light-subtle">
+                <h6 class="fw-bold text-dark small text-uppercase mb-3" style="letter-spacing: 0.05em">
+                  Informasi Tempat &amp; Pelaksanaan
+                </h6>
+                <div class="row g-3 small">
+                  <div class="col-12 col-sm-6">
+                    <div class="text-secondary mb-1">
+                      <i class="bi bi-geo-alt-fill text-primary me-1"></i><strong>Tempat</strong>
+                    </div>
+                    <div class="text-dark fw-medium">{{ $program['tempat'] }}</div>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <div class="text-secondary mb-1">
+                      <i class="bi bi-calendar3 text-primary me-1"></i><strong>Tanggal</strong>
+                    </div>
+                    <div class="text-dark fw-medium">{{ $program['tanggal'] }}</div>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <div class="text-secondary mb-1">
+                      <i class="bi bi-clock text-primary me-1"></i><strong>Waktu</strong>
+                    </div>
+                    <div class="text-dark fw-medium">{{ $program['waktu'] }}</div>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <div class="text-secondary mb-1">
+                      <i class="bi bi-collection text-primary me-1"></i><strong>Durasi</strong>
+                    </div>
+                    <div class="text-dark fw-medium">{{ $program['durasi'] }}</div>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div
-            class="d-flex align-items-start gap-3 pb-2 program-row rounded-3 p-2"
-            data-program="Desain Prototipe Inovasi"
-          >
-            <div
-              class="bg-primary-subtle text-primary rounded-3 px-3 py-2 text-center flex-shrink-0"
-              style="min-width: 72px"
-            >
-              <div class="fw-bold fs-4 lh-1">30</div>
-              <div
-                class="fw-semibold text-uppercase mt-1"
-                style="font-size: 10px; letter-spacing: 0.05em"
-              >
-                JAN 2027
-              </div>
-            </div>
+            <hr class="border-light-subtle my-4" />
 
-            <div class="flex-grow-1">
-              <h5 class="fw-bold text-dark mb-1">Desain Prototipe Inovasi</h5>
-              <p class="text-secondary small mb-2" style="line-height: 1.6">
-                Dari ide ke produk: sketsa, pemilihan bahan, hingga presentasi
-                karya di akhir program.
+            <!-- Form Pendaftaran di Dalam Detail Pelatihan -->
+            <div>
+              <h5 class="fw-bold text-dark mb-1">Form Pendaftaran</h5>
+              <p class="text-secondary small mb-3" style="line-height: 1.6">
+                Lengkapi data di bawah ini untuk mendaftar program <strong>{{ $program['judul'] }}</strong>.
               </p>
+
               <div
-                class="d-flex flex-wrap align-items-center gap-3 text-success fw-medium"
-                style="font-size: 12px"
+                class="alert alert-success d-none small rounded-3 pendaftaran-alert"
+                role="alert"
               >
-                <span>&bull; Sabtu, 09.00&ndash;12.00 WIB</span>
-                <span>&bull; 12 pertemuan</span>
+                Pendaftaran untuk <strong>{{ $program['judul'] }}</strong> terkirim! Tim SINERGI akan segera menghubungi Anda.
               </div>
+
+              <form class="pendaftaran-modal-form">
+                <input type="hidden" name="program" value="{{ $program['judul'] }}" />
+
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-semibold small text-dark">
+                      Nama
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control py-2 rounded-3"
+                      placeholder="Contoh: Utami Trisna Kinanti"
+                      required
+                    />
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-semibold small text-dark">
+                      Instansi
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control py-2 rounded-3"
+                      placeholder="Contoh: SMKN 54 Jakarta"
+                      required
+                    />
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-semibold small text-dark">
+                      No. Telp
+                    </label>
+                    <input
+                      type="tel"
+                      class="form-control py-2 rounded-3"
+                      placeholder="Contoh: 081234567890"
+                      required
+                    />
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-semibold small text-dark">
+                      Foto KTP <span class="text-secondary fw-normal">(opsional)</span>
+                    </label>
+                    <input
+                      type="file"
+                      class="form-control py-2 rounded-3"
+                      accept="image/*"
+                    />
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label fw-semibold small text-dark">
+                      Alamat
+                    </label>
+                    <textarea
+                      class="form-control py-2 rounded-3"
+                      rows="2"
+                      placeholder="Contoh: Jl. Contoh No. 12, Jakarta"
+                      required
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-sm px-3 py-2 rounded-2"
+                    data-bs-dismiss="modal"
+                  >
+                    Tutup
+                  </button>
+                  <button
+                    type="submit"
+                    class="btn btn-warning btn-sm fw-semibold px-4 py-2 rounded-2"
+                  >
+                    Kirim Pendaftaran
+                  </button>
+                </div>
+              </form>
             </div>
-          </div>
-        </div>
-
-        <!-- Kartu Formulir Pendaftaran -->
-        <div class="col-lg-5">
-          <div class="card border-0 shadow rounded-4 p-4 p-md-5 bg-white">
-            <h4 class="fw-bold text-dark mb-1">Formulir Pendaftaran</h4>
-            <p class="text-secondary small mb-4" style="line-height: 1.6">
-              Isi data dengan lengkap. Tim sanggar akan menghubungi Anda
-              melalui Whatsapp.
-            </p>
-
-            <div
-              id="formAlert"
-              class="alert alert-success d-none small rounded-3"
-              role="alert"
-            >
-              Pendaftaran terkirim! Tim SINERGI akan segera menghubungi Anda
-              melalui WhatsApp.
-            </div>
-
-            <form id="pendaftaranForm">
-              <div class="mb-3">
-                <label
-                  for="namaLengkap"
-                  class="form-label fw-semibold small text-dark"
-                >
-                  Nama Lengkap
-                </label>
-                <input
-                  type="text"
-                  class="form-control py-2 rounded-3"
-                  id="namaLengkap"
-                  placeholder="Contoh: Utami Trisna Kinanti"
-                  required
-                />
-              </div>
-
-              <div class="mb-3">
-                <label
-                  for="asalInstansi"
-                  class="form-label fw-semibold small text-dark"
-                >
-                  Asal Sekolah / Instansi
-                </label>
-                <input
-                  type="text"
-                  class="form-control py-2 rounded-3"
-                  id="asalInstansi"
-                  placeholder="Contoh: SMKN 54 Jakarta"
-                  required
-                />
-              </div>
-
-              <div class="mb-3">
-                <label
-                  for="noWhatsapp"
-                  class="form-label fw-semibold small text-dark"
-                >
-                  No. Whatsapp
-                </label>
-                <input
-                  type="tel"
-                  class="form-control py-2 rounded-3"
-                  id="noWhatsapp"
-                  placeholder="Contoh: 081234567890"
-                  required
-                />
-              </div>
-
-              <div class="mb-4">
-                <label
-                  for="pilihanPelatihan"
-                  class="form-label fw-semibold small text-dark"
-                >
-                  Pilihan Pelatihan
-                </label>
-                <select
-                  class="form-select py-2 rounded-3"
-                  id="pilihanPelatihan"
-                  required
-                >
-                  <option value="" selected disabled>
-                    Pilih program pelatihan
-                  </option>
-                  <option value="Dasar Konversi Energi">
-                    Dasar Konversi Energi
-                  </option>
-                  <option value="Robotika & Mikrokontroler">
-                    Robotika &amp; Mikrokontroler
-                  </option>
-                  <option value="Energi Surya & Angin">
-                    Energi Surya &amp; Angin
-                  </option>
-                  <option value="Desain Prototipe Inovasi">
-                    Desain Prototipe Inovasi
-                  </option>
-                </select>
-              </div>
-
-              <div class="d-grid">
-                <button
-                  type="submit"
-                  class="btn btn-warning fw-semibold py-2 rounded-3"
-                >
-                  Kirim Pendaftaran
-                </button>
-              </div>
-            </form>
           </div>
         </div>
       </div>
     </div>
-  </section>
+  @endforeach
 @endsection
 
 @push('scripts')
   <script>
-    const programRows = document.querySelectorAll(".program-row");
-    const pilihanSelect = document.getElementById("pilihanPelatihan");
-    const pendaftaranForm = document.getElementById("pendaftaranForm");
-    const formAlert = document.getElementById("formAlert");
-
-    programRows.forEach((row) => {
-      row.addEventListener("click", () => {
-        const programName = row.dataset.program;
-        if (pilihanSelect && programName) {
-          pilihanSelect.value = programName;
-          pilihanSelect.focus();
+    document.querySelectorAll(".pendaftaran-modal-form").forEach((form) => {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const modalBody = form.closest(".modal-body");
+        const alertBox = modalBody ? modalBody.querySelector(".pendaftaran-alert") : null;
+        if (alertBox) {
+          alertBox.classList.remove("d-none");
         }
+        form.reset();
       });
-    });
-
-    pendaftaranForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      formAlert.classList.remove("d-none");
-      pendaftaranForm.reset();
     });
   </script>
 @endpush

@@ -40,7 +40,6 @@
         line-height: 1.25;
       }
 
-      /* Style untuk menu navbar aktif */
       .navbar .nav-link.active {
         font-weight: 600 !important;
         color: #0d6efd !important;
@@ -65,7 +64,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-      // Bayangan tipis di bawah navbar saat di-scroll (berlaku di semua halaman)
       const mainNavbar = document.getElementById("mainNavbar");
       window.addEventListener("scroll", () => {
         if (window.scrollY > 10) {
