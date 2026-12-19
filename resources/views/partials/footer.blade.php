@@ -1,8 +1,8 @@
 <footer class="bg-white border-top border-light-subtle">
-  <div class="container py-5">
+  <div class="container py-3">
     <div class="row gy-4 gx-lg-5 justify-content-between">
       <!-- Kolom 1: Logo & Deskripsi Singkat -->
-      <div class="col-12 col-md-6 col-lg-4">
+      <div class="col-12 col-md-6 col-lg-3">
         <a
           class="d-inline-flex align-items-center gap-2 text-decoration-none text-dark mb-3"
           href="{{ route('home') }}#beranda"
@@ -39,7 +39,7 @@
       </div>
 
       <!-- Kolom 2: Kontak Resmi -->
-      <div class="col-12 col-sm-6 col-lg-4">
+      <div class="col-12 col-sm-6 col-lg-3">
         <h6
           class="fw-bold text-uppercase text-dark mb-3"
           style="font-size: 12px; letter-spacing: 0.08em"
@@ -47,7 +47,7 @@
           Kontak Resmi
         </h6>
         <ul
-          class="list-unstyled text-secondary small d-flex flex-column gap-2 mb-0"
+          class="list-unstyled text-secondary small d-flex flex-column gap-1 mb-0"
         >
           <li>[Alamat lengkap sanggar]</li>
           <li>[Nomor telepon sanggar]</li>
@@ -62,7 +62,41 @@
         </ul>
       </div>
 
-      <!-- Kolom 3: Halaman -->
+
+      <!-- Kolom 3 : Sosial Media -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <h6
+          class="fw-bold text-uppercase text-dark mb-3"
+          style="font-size: 12px; letter-spacing: 0.08em"
+        >
+          SOSIAL MEDIA
+        </h6>
+        <ul
+          class="list-unstyled text-secondary small d-flex flex-column gap-1 mb-0"
+        >
+          <li> 
+            <a href="" 
+            class="text-secondary text-decoration-none">
+
+            [Alamat lengkap sanggar]</li>
+
+          <li>
+            <a href="link wa" 
+            class="text-secondary text-decoration-none">
+
+            [Nomor telepon sanggar]</li>
+          <li>
+            <a
+              href="mailto:sinergikonversienergi@gmail.com"
+              class="text-secondary text-decoration-none"
+            >
+              sinergikonversienergi@gmail.com
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Kolom 4: Halaman -->
       <div class="col-12 col-sm-6 col-lg-3">
         <h6
           class="fw-bold text-uppercase text-dark mb-3"
@@ -70,7 +104,7 @@
         >
           Halaman
         </h6>
-        <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+        <ul class="list-unstyled small d-flex flex-column gap-1 mb-0">
           <li>
             <a
               href="{{ route('home') }}#beranda"
@@ -110,7 +144,7 @@
 
   <!-- Bagian Bawah Footer (Copyright) -->
   <div class="border-top border-light-subtle">
-    <div class="container py-4">
+    <div class="container py-3">
       <div
         class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 text-secondary small text-center text-sm-start"
       >
