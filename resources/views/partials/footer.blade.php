@@ -8,13 +8,12 @@
           href="{{ route('home') }}#beranda"
         >
           <img
-            src="{{ asset('img/images.jpeg') }}"
+            src="{{ asset('img/images.png') }}"
             alt="Logo SINERGI"
-            width="36"
-            height="36"
-            class="rounded object-fit-cover flex-shrink-0"
-          />
-          <div class="lh-1">
+            height="60"
+            
+            />
+          <!-- <div class="lh-1">
             <span
               class="fw-bold d-block fs-5"
               style="letter-spacing: 0.12em"
@@ -27,7 +26,7 @@
             >
               SANGGAR KONVERSI ENERGI
             </small>
-          </div>
+          </div> -->
         </a>
 
         <p
@@ -49,8 +48,17 @@
         <ul
           class="list-unstyled text-secondary small d-flex flex-column gap-1 mb-0"
         >
-          <li>[Alamat lengkap sanggar]</li>
-          <li>[Nomor telepon sanggar]</li>
+          <li><a href="https://maps.app.goo.gl/2F1YrMu4Jac2hsUk9?g_st=aw" 
+            class="text-secondary text-decoration-none">
+            Jl. Bend Jago No.53, Kemayoran, Jakarta
+          </li>
+
+          <li>
+          <a href="wa.me/6281807523841" 
+          class="text-secondary text-decoration-none">
+          +62-818-0752-3841
+          </li>
+
           <li>
             <a
               href="mailto:sinergikonversienergi@gmail.com"
@@ -78,13 +86,13 @@
             <a href="" 
             class="text-secondary text-decoration-none">
 
-            [Alamat lengkap sanggar]</li>
+            Jl. Bend Jago No.53, Kemayoran, Jakarta</li>
 
           <li>
-            <a href="link wa" 
+            <a href="wa.me/6281807523841" 
             class="text-secondary text-decoration-none">
 
-            [Nomor telepon sanggar]</li>
+            +62-818-0752-3841</li>
           <li>
             <a
               href="mailto:sinergikonversienergi@gmail.com"

@@ -2,9 +2,9 @@
     <div class="container">
         <a class="navbar-brand fw-bold d-flex align-items-center gap-2 py-0" style="font-size: 0.95rem"
             href="{{ route('home') }}#beranda">
-            <img src="{{ asset('img/images.jpeg') }}" alt="Logo Sinergi" width="28" height="28"
+            <img src="{{ asset('img/images.png') }}" alt="Logo Sinergi" height="40"
                 class="rounded object-fit-cover flex-shrink-0" />
-            <span>Sanggar Konversi Energi</span>
+            <!-- <span>Sanggar Konversi Energi</span> -->
         </a>
 
         <button class="navbar-toggler border-0 shadow-none p-1" type="button" data-bs-toggle="collapse"
