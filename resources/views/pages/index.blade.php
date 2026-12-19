@@ -143,7 +143,7 @@
                         Total Partisipan
                     </div>
                     <div class="text-dark fw-normal mb-1" style="font-size: clamp(2.5rem, 4vw, 3.5rem); line-height: 1.05">
-                        250+
+                        200+
                     </div>
                     <div class="text-dark fw-normal mb-3" style="font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2">
                         Pelajar Aktif
@@ -159,7 +159,7 @@
                         Total Kegiatan
                     </div>
                     <div class="text-dark fw-normal mb-1" style="font-size: clamp(2.5rem, 4vw, 3.5rem); line-height: 1.05">
-                        40+
+                        60+
                     </div>
                     <div class="text-dark fw-normal mb-3" style="font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2">
                         Program &amp; Event
@@ -188,95 +188,7 @@
         </div>
     </section>
 
-
-    <!-- Meet Our Team -->
-    <section id="tim" class="py-5" style="background-color: #ffffff; scroll-margin-top: 72px">
-        <div class="container">
-            <div class="mb-4 pb-2">
-                <span class="badge rounded-pill text-primary bg-primary-subtle px-3 py-2 mb-3 fw-semibold">
-                    Tim Kami
-                </span>
-                <h2 class="fw-bold hero-title text-dark mb-2">
-                    Meet Our Team
-                </h2>
-                <p class="text-secondary mb-0">
-                    Tim di balik inovasi, riset, dan kegiatan Sanggar Konversi Energi.
-                </p>
-            </div>
-
-            <div class="row g-4">
-                <!-- Tim Sinergi -->
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card h-100 rounded-1 border border-light-subtle shadow-none">
-                        <div class="bg-body-secondary bg-opacity-50 d-flex flex-column align-items-center justify-content-center text-secondary"
-                            style="height: 220px">
-                            <i class="bi bi-people fs-2 mb-1"></i>
-                            <span class="small">Foto Tim Sinergi</span>
-                        </div>
-
-                        <div class="card-body p-4 d-flex flex-column">
-
-                            <h5 class="fw-bold fs-5 text-dark mb-2" style="line-height: 1.35">
-                                Sinergi
-                            </h5>
-
-                            <p class="text-secondary small mb-0" style="line-height: 1.65">
-                                Deskripsi singkat peran, fokus bidang, atau anggota tim Sinergi
-                                dalam mengembangkan inovasi di sanggar.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tim Vanguard -->
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card h-100 rounded-1 border border-light-subtle shadow-none">
-                        <div class="bg-body-secondary bg-opacity-50 d-flex flex-column align-items-center justify-content-center text-secondary"
-                            style="height: 220px">
-                            <i class="bi bi-people fs-2 mb-1"></i>
-                            <span class="small">Foto Tim Vanguard</span>
-                        </div>
-
-                        <div class="card-body p-4 d-flex flex-column">
-
-                            <h5 class="fw-bold fs-5 text-dark mb-2" style="line-height: 1.35">
-                                Vanguard
-                            </h5>
-
-                            <p class="text-secondary small mb-0" style="line-height: 1.65">
-                                Deskripsi singkat peran, fokus bidang, atau anggota tim Vanguard
-                                dalam riset dan pengembangan proyek energi.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tim Badoogi -->
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card h-100 rounded-1 border border-light-subtle shadow-none">
-                        <div class="bg-body-secondary bg-opacity-50 d-flex flex-column align-items-center justify-content-center text-secondary"
-                            style="height: 220px">
-                            <i class="bi bi-people fs-2 mb-1"></i>
-                            <span class="small">Foto Tim Badoogi</span>
-                        </div>
-
-                        <div class="card-body p-4 d-flex flex-column">
-
-                            <h5 class="fw-bold fs-5 text-dark mb-2" style="line-height: 1.35">
-                                Badoogi
-                            </h5>
-
-                            <p class="text-secondary small mb-0" style="line-height: 1.65">
-                                Deskripsi singkat peran, fokus bidang, atau anggota tim Badoogi
-                                dalam kolaborasi dan eksekusi karya.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Sambutan / Pesan Pimpinan -->
+<!-- Sambutan / Pesan Pimpinan -->
     <section id="sambutan" class="py-5 bg-white" style="scroll-margin-top: 72px">
         <div class="container">
             <div class="row align-items-center gy-4 gx-lg-5">
@@ -332,6 +244,93 @@
         </div>
     </section>
 
+    <!-- Meet Our Team -->
+    <section id="tim" class="py-5" style="background-color: #ffffff; scroll-margin-top: 72px">
+        <div class="container">
+            <div class="mb-4 pb-2">
+                <span class="badge rounded-pill text-primary bg-primary-subtle px-3 py-2 mb-3 fw-semibold">
+                    Tim Kami
+                </span>
+                <h2 class="fw-bold hero-title text-dark mb-2">
+                    Meet Our Team
+                </h2>
+                <p class="text-secondary mb-0">
+                    Tim di balik inovasi, riset, dan kegiatan Sanggar Konversi Energi.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Tim Sinergi -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 rounded-1 border border-light-subtle shadow-none">
+                        <div class="bg-body-secondary bg-opacity-50 d-flex flex-column align-items-center justify-content-center text-secondary"
+                            style="height: 220px">
+                            <i class="bi bi-people fs-2 mb-1"></i>
+                            <span class="small">Foto Tim Sinergi</span>
+                        </div>
+
+                        <div class="card-body p-4 d-flex flex-column">
+
+                            <h5 class="fw-bold fs-5 text-dark mb-2 text-center" style="line-height: 1.35">
+                                Sinergi
+                            </h5>
+
+                            <p class="text-secondary small mb-0" style="line-height: 1.65; text-align: justify;">
+                                Deskripsi singkat peran, fokus bidang, atau anggota tim Sinergi
+                                dalam mengembangkan inovasi di sanggar.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tim Vanguard -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 rounded-1 border border-light-subtle shadow-none">
+                        <div class="bg-body-secondary bg-opacity-50 d-flex flex-column align-items-center justify-content-center text-secondary"
+                            style="height: 220px">
+                            <i class="bi bi-people fs-2 mb-1"></i>
+                            <span class="small">Foto Tim Vanguard</span>
+                        </div>
+
+                        <div class="card-body p-4 d-flex flex-column">
+
+                            <h5 class="fw-bold fs-5 text-dark mb-2 text-center" style="line-height: 1.35">
+                                Vanguard
+                            </h5>
+
+                            <p class="text-secondary small mb-0" style="line-height: 1.65; text-align: justify;">
+                                Deskripsi singkat peran, fokus bidang, atau anggota tim Vanguard
+                                dalam riset dan pengembangan proyek energi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tim Badoogi -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 rounded-1 border border-light-subtle shadow-none">
+                        <div class="bg-body-secondary bg-opacity-50 d-flex flex-column align-items-center justify-content-center text-secondary"
+                            style="height: 220px">
+                            <i class="bi bi-people fs-2 mb-1"></i>
+                            <span class="small">Foto Tim Badoogi</span>
+                        </div>
+
+                        <div class="card-body p-4 d-flex flex-column">
+
+                            <h5 class="fw-bold fs-5 text-dark mb-2 text-center" style="line-height: 1.35">
+                                Badoogi
+                            </h5>
+
+                            <p class="text-secondary small mb-0" style="line-height: 1.65 ; text-align: justify;">
+                                Deskripsi singkat peran, fokus bidang, atau anggota tim Badoogi
+                                dalam kolaborasi dan eksekusi karya.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
 @endsection
 

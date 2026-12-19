@@ -227,7 +227,7 @@
                     Produk Inovasi
                 </span>
                 <h1 class="fw-bold hero-title text-dark mb-2">
-                    Produk inovasi karya &amp; binaan.
+                    Produk inovasi karya &amp; binaan
                 </h1>
                 <p class="text-secondary mb-0">
                     Katalog karya inovasi mulai dari energi terbarukan, kesehatan, kriya, hingga pangan olahan.
@@ -473,6 +473,109 @@
             </div>
         </div>
     @endforeach
+
+     <!-- Get To Know Our Brand! -->
+    <section id="tim" class="py-5" style="background-color: #ffffff; scroll-margin-top: 72px">
+        <div class="container">
+            <div class="mb-4 pb-2">
+                <span class="badge rounded-pill text-primary bg-primary-subtle px-3 py-2 mb-3 fw-semibold">
+                    Our Brand
+                </span>
+                <h2 class="fw-bold hero-title text-dark mb-2">
+                    Get To Know Our Brand
+                </h2>
+                <p class="text-secondary mb-0">
+                    Brand yang kita kembangkan di Sanggar Konversi Energi.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Badoogi -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 rounded-1 border border-light-subtle shadow-none 
+                    justify-content-center align-items-center">
+
+                        <div style= "height: 330px; overflow: hidden;">
+                            <img src="{{ asset('img/logoBadoogi.jpeg') }}"
+                            alt="Logo Badoogi" 
+                            class="rounded-cirle"
+                            style="width: 330px; height: 330px; object-fit: cover;">
+                        </div>
+
+                    
+                        <div class="card-body p-4 d-flex flex-column">
+
+                            <h5 class="fw-bold fs-5 text-dark mb-2 text-center" style="line-height: 1.35">
+                                Badoogi
+                            </h5>
+
+                            <p class="text-secondary small mb-0" style="line-height: 1.65; text-align: justify;">
+                                Deskripsi singkat peran, fokus bidang, atau anggota tim Vanguard
+                                dalam riset dan pengembangan proyek energi.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Green Vanguard -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 rounded-1 border border-light-subtle shadow-none 
+                    justify-content-center align-items-center">
+
+                        <div style= "height: 330px; overflow: hidden;">
+                            <img src="{{ asset('img/logoGV.png') }}"
+                            alt="Logo Green Vanguard" 
+                            class="rounded-cirle"
+                            style="width: 330px; height: 330px; object-fit: cover;">
+                        </div>
+
+                        <div class="card-body p-4 d-flex flex-column">
+
+                            <h5 class="fw-bold fs-5 text-dark mb-2 text-center" style="line-height: 1.35">
+                                Green Vanguard
+                            </h5>
+
+                            <p class="text-secondary small mb-0" style="line-height: 1.65; text-align: justify;">
+                                Deskripsi singkat peran, fokus bidang, atau anggota tim Vanguard
+                                dalam riset dan pengembangan proyek energi.
+                            </p>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <!-- Badoogi -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 rounded-1 border border-light-subtle shadow-none 
+                    justify-content-center align-items-center">
+
+                        <div style= "height: 330px; overflow: hidden;">
+                            <img src="{{ asset('img/logoBadoogi.jpeg') }}"
+                            alt="Logo Badoogi" 
+                            class="rounded-cirle"
+                            style="width: 330px; height: 330px; object-fit: cover;">
+                        </div>
+
+                         <div class="card-body p-4 d-flex flex-column">
+
+                            <h5 class="fw-bold fs-5 text-dark mb-2 text-center" style="line-height: 1.35">
+                                Vanguard
+                            </h5>
+
+                            <p class="text-secondary small mb-0" style="line-height: 1.65; text-align: justify;">
+                                Deskripsi singkat peran, fokus bidang, atau anggota tim Vanguard
+                                dalam riset dan pengembangan proyek energi.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
 @endsection
 
 @push('scripts')
