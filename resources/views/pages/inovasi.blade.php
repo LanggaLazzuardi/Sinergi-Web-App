@@ -216,90 +216,104 @@
                 'Kurtelas adalah kerupuk telur asin dengan tekstur renyah dan rasa gurih yang khas, dikemas praktis sehingga mudah dibawa dan disimpan.',
         ],
     ];
+
+    $kategoriList = collect($inovasiList)->pluck('badge')->unique()->values();
+
+    $brandList = [
+        [
+            'nama' => 'Badoogi',
+            'logo' => 'logoBadoogi.jpeg',
+            'deskripsi' =>
+                'Deskripsi singkat peran, fokus bidang, atau anggota tim Badoogi dalam pengembangan produk pangan inovatif.',
+        ],
+        [
+            'nama' => 'Green Vanguard',
+            'logo' => 'logoGV.png',
+            'deskripsi' =>
+                'Deskripsi singkat peran, fokus bidang, atau anggota tim Vanguard dalam riset dan pengembangan proyek energi.',
+        ],
+        [
+            'nama' => 'Vanguard',
+            'logo' => 'logoBadoogi.jpeg',
+            'deskripsi' =>
+                'Deskripsi singkat peran, fokus bidang, atau anggota tim Vanguard dalam riset dan pengembangan proyek energi.',
+        ],
+    ];
 @endphp
 
 @section('content')
-    <!-- Section Inovasi -->
-    <section class="py-5">
+    {{-- Section Inovasi --}}
+    <section class="py-4 py-md-5">
         <div class="container">
-            <div class="mb-4 pb-2">
-                <span class="badge rounded-pill text-primary bg-primary-subtle px-3 py-2 mb-3 fw-semibold">
+            <div class="mb-3 mb-md-4 pb-2 border-bottom border-light-subtle">
+                <span class="badge rounded-pill text-primary bg-primary-subtle px-3 py-2 mb-2 fw-semibold small">
                     Produk Inovasi
                 </span>
-                <h1 class="fw-bold hero-title text-dark mb-2">
+                <h1 class="fw-bold fs-4 text-dark mb-1">
                     Produk inovasi karya &amp; binaan
                 </h1>
-                <p class="text-secondary mb-0">
+                <p class="text-secondary small mb-0" style="text-align: justify;">
                     Katalog karya inovasi mulai dari energi terbarukan, kesehatan, kriya, hingga pangan olahan.
                 </p>
             </div>
 
-            <!-- Filter Kategori -->
+            {{-- Filter Kategori --}}
             <div class="d-flex flex-wrap gap-2 mb-4" id="filterKategori">
                 <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 filter-btn" data-category="Semua">
                     Semua
                 </button>
-                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 filter-btn"
-                    data-category="Daya Bumi">
-                    Daya Bumi
-                </button>
-                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 filter-btn"
-                    data-category="Sehat & Peduli">
-                    Sehat &amp; Peduli
-                </button>
-                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 filter-btn"
-                    data-category="Kriya Kreatif">
-                    Kriya Kreatif
-                </button>
-                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 filter-btn"
-                    data-category="Tani & Pangan">
-                    Tani &amp; Pangan
-                </button>
+                @foreach ($kategoriList as $kategori)
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 filter-btn"
+                        data-category="{{ $kategori }}">
+                        {{ $kategori }}
+                    </button>
+                @endforeach
             </div>
 
-            <!-- Grid Produk Inovasi -->
-            <div class="row g-4" id="gridInovasi">
+            {{-- Grid Produk Inovasi --}}
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3" id="gridInovasi">
                 @foreach ($inovasiList as $item)
-                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 inovasi-card-item" data-category="{{ $item['badge'] }}">
-                        <div class="card h-100 rounded-1 border border-light-subtle shadow-none">
-                            <div class="position-relative">
+                    <div class="col inovasi-card-item" data-category="{{ $item['badge'] }}">
+                        <div class="card h-100 rounded-2 border border-light-subtle shadow-none overflow-hidden">
+                            <div class="position-relative ratio ratio-4x3 bg-body-secondary bg-opacity-50">
                                 @if (!empty($item['gambar']))
                                     <img src="{{ asset('img/' . $item['gambar']) }}" alt="{{ $item['nama'] }}"
-                                        class="w-100 object-fit-cover" style="height: 200px" />
+                                        class="w-100 h-100 object-fit-cover">
                                 @else
-                                    <div class="bg-body-secondary bg-opacity-50 d-flex flex-column align-items-center justify-content-center text-secondary"
-                                        style="height: 200px">
-                                        <i class="bi bi-image fs-2 mb-1"></i>
-                                        <span class="small">Gambar placeholder</span>
+                                    <div
+                                        class="d-flex flex-column align-items-center justify-content-center text-secondary p-2">
+                                        <i class="bi bi-image fs-5 mb-1"></i>
+                                        <span class="small">Placeholder</span>
                                     </div>
                                 @endif
 
                                 <span
-                                    class="badge rounded-pill {{ $item['badge_class'] }} position-absolute top-0 start-0 m-3 px-3 py-2 fw-semibold shadow-sm">
+                                    class="badge rounded-pill {{ $item['badge_class'] }} position-absolute top-0 start-0 m-2 px-2 py-1 fw-semibold shadow-sm small"
+                                    style="z-index: 2; width: fit-content; height: fit-content;">
                                     {{ $item['badge'] }}
                                 </span>
                             </div>
 
-                            <div class="card-body p-4 d-flex flex-column">
-                                <h5 class="fw-bold fs-6 text-dark mb-1">
+                            <div class="card-body p-3 d-flex flex-column min-w-0">
+                                <h2 class="fw-bold fs-6 text-dark mb-1 text-truncate" title="{{ $item['nama'] }}">
                                     {{ $item['nama'] }}
-                                </h5>
+                                </h2>
 
-                                <div class="text-secondary small mb-2 d-flex align-items-center gap-1">
-                                    <i class="bi bi-building"></i>
-                                    <span>{{ $item['instansi'] }}</span>
+                                <div class="text-secondary small mb-1 d-flex align-items-center gap-1 min-w-0">
+                                    <i class="bi bi-building flex-shrink-0"></i>
+                                    <span class="text-truncate">{{ $item['instansi'] }}</span>
                                 </div>
 
-                                <div class="fw-bold text-primary mb-3" style="font-size: 0.95rem">
+                                <div class="fw-semibold text-primary small mb-2">
                                     {{ $item['harga'] }}
                                 </div>
 
-                                <p class="text-secondary small mb-3" style="line-height: 1.55">
+                                <p class="text-secondary small mb-2" style="line-height: 1.45; text-align: justify;">
                                     {{ $item['ringkasan'] }}
                                 </p>
 
                                 <div
-                                    class="d-flex align-items-center justify-content-between text-secondary small mb-3 pt-2 border-top border-light-subtle">
+                                    class="d-flex align-items-center justify-content-between text-secondary small mb-2 pt-2 border-top border-light-subtle">
                                     <span>
                                         <i class="bi bi-star-fill text-warning me-1"></i>
                                         <strong class="text-dark">{{ $item['rating'] }}</strong>
@@ -312,9 +326,9 @@
 
                                 <div class="mt-auto">
                                     <button type="button"
-                                        class="btn btn-outline-primary btn-sm w-100 fw-medium py-2 rounded-2 d-inline-flex align-items-center justify-content-center gap-1"
+                                        class="btn btn-outline-primary btn-sm w-100 fw-medium d-inline-flex align-items-center justify-content-center gap-1"
                                         data-bs-toggle="modal" data-bs-target="#modal-{{ $item['id'] }}">
-                                        <span>Lihat Detail</span>
+                                        <span>Detail</span>
                                         <i class="bi bi-arrow-right"></i>
                                     </button>
                                 </div>
@@ -326,46 +340,48 @@
         </div>
     </section>
 
-    <!-- Modal Detail Produk (Layout 2 Kolom) -->
+    {{-- Modal Detail Produk (Layout 2 Kolom) --}}
     @foreach ($inovasiList as $item)
-        <div class="modal fade" id="modal-{{ $item['id'] }}" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
-                <div class="modal-content rounded-4 border-0 shadow overflow-hidden">
-                    <div class="modal-header border-bottom-0 pb-0">
-                        <h6 class="modal-title fw-semibold text-secondary small">Detail Produk Inovasi</h6>
+        <div class="modal fade" id="modal-{{ $item['id'] }}" tabindex="-1"
+            aria-labelledby="modalLabel-{{ $item['id'] }}" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+                <div class="modal-content rounded-3 border-0 shadow overflow-hidden">
+                    <div class="modal-header border-bottom border-light-subtle px-3 px-lg-4 py-2">
+                        <h2 class="modal-title fw-semibold text-secondary small mb-0" id="modalLabel-{{ $item['id'] }}">
+                            Detail Produk Inovasi
+                        </h2>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                     </div>
 
-                    <div class="modal-body p-4 p-lg-5">
-                        <div class="row g-4 g-lg-5">
-                            <!-- Kolom Kiri: Gambar Utama, Thumbnail, dan Deskripsi -->
-                            <div class="col-12 col-lg-5">
-                                <div class="rounded-3 overflow-hidden border border-light-subtle mb-3">
+                    <div class="modal-body p-3 p-lg-4">
+                        <div class="row g-3 g-lg-4">
+                            {{-- Kolom Kiri: Gambar Utama, Thumbnail, dan Deskripsi --}}
+                            <div class="col-12 col-lg-5 min-w-0">
+                                <div
+                                    class="ratio ratio-4x3 rounded-2 overflow-hidden border border-light-subtle mb-2 bg-body-secondary bg-opacity-50">
                                     @if (!empty($item['gambar']))
                                         <img id="main-img-{{ $item['id'] }}" src="{{ asset('img/' . $item['gambar']) }}"
-                                            alt="{{ $item['nama'] }}" class="w-100 object-fit-cover"
-                                            style="height: 360px" />
+                                            alt="{{ $item['nama'] }}" class="w-100 h-100 object-fit-cover">
                                     @else
                                         <div id="main-placeholder-{{ $item['id'] }}"
-                                            class="bg-body-secondary bg-opacity-50 d-flex flex-column align-items-center justify-content-center text-secondary"
-                                            style="height: 360px">
-                                            <i class="bi bi-image fs-1 mb-2"></i>
+                                            class="d-flex flex-column align-items-center justify-content-center text-secondary p-2">
+                                            <i class="bi bi-image fs-4 mb-1"></i>
                                             <span class="small">Foto Produk Utama</span>
                                         </div>
                                     @endif
                                 </div>
 
-                                <!-- Thumbnail Galeri Kecil -->
-                                <div class="d-flex gap-2 mb-4">
+                                {{-- Thumbnail Galeri Kecil --}}
+                                <div class="d-flex flex-wrap gap-2 mb-3">
                                     @for ($i = 0; $i < 3; $i++)
                                         <button type="button"
                                             class="p-0 rounded-2 overflow-hidden border {{ $i === 0 ? 'border-primary border-2' : 'border-light-subtle' }} bg-body-secondary bg-opacity-50 d-flex align-items-center justify-content-center text-secondary thumb-btn"
-                                            data-target-modal="{{ $item['id'] }}" style="width: 64px; height: 64px"
+                                            data-target-modal="{{ $item['id'] }}" style="width: 56px; height: 56px;"
                                             aria-label="Thumbnail {{ $i + 1 }}">
                                             @if (!empty($item['gambar']))
                                                 <img src="{{ asset('img/' . $item['gambar']) }}"
                                                     alt="Thumbnail {{ $item['nama'] }}"
-                                                    class="w-100 h-100 object-fit-cover" />
+                                                    class="w-100 h-100 object-fit-cover">
                                             @else
                                                 <i class="bi bi-image small"></i>
                                             @endif
@@ -373,73 +389,74 @@
                                     @endfor
                                 </div>
 
-                                <!-- Deskripsi -->
+                                {{-- Deskripsi --}}
                                 <div>
-                                    <h6 class="fw-bold text-dark mb-2">Deskripsi</h6>
-                                    <p class="text-secondary small mb-0" style="line-height: 1.7">
+                                    <h3 class="fw-bold small text-dark mb-1">Deskripsi</h3>
+                                    <p class="text-secondary small mb-0" style="line-height: 1.6; text-align: justify;">
                                         {{ $item['deskripsi'] }}
                                     </p>
                                 </div>
                             </div>
 
-                            <!-- Kolom Kanan: Logo + Info Utama, Filosofi Logo, Latar Belakang, Tim -->
-                            <div class="col-12 col-lg-7">
-                                <div class="d-flex align-items-start gap-3 mb-4 pb-3 border-bottom border-light-subtle">
-                                    <div class="rounded-3 border border-light-subtle bg-white d-flex align-items-center justify-content-center flex-shrink-0 p-2"
-                                        style="width: 84px; height: 84px">
+                            {{-- Kolom Kanan: Logo + Info Utama, Filosofi Logo, Latar Belakang, Tim --}}
+                            <div class="col-12 col-lg-7 min-w-0">
+                                <div
+                                    class="d-flex flex-column flex-sm-row align-items-start gap-3 mb-3 pb-3 border-bottom border-light-subtle">
+                                    <div class="rounded-2 border border-light-subtle bg-white d-flex align-items-center justify-content-center flex-shrink-0 p-2"
+                                        style="width: 68px; height: 68px;">
                                         @if (!empty($item['logo']))
                                             <img src="{{ asset('img/' . $item['logo']) }}" alt="Logo {{ $item['nama'] }}"
-                                                class="img-fluid object-fit-contain" />
+                                                class="img-fluid object-fit-contain">
                                         @else
-                                            <i class="bi bi-lightning-charge text-primary fs-3"></i>
+                                            <i class="bi bi-lightning-charge text-primary fs-5"></i>
                                         @endif
                                     </div>
 
-                                    <div class="flex-grow-1">
-                                        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                    <div class="flex-grow-1 min-w-0">
+                                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
                                             <span
-                                                class="badge rounded-pill {{ $item['badge_class'] }} px-3 py-1 fw-semibold">
+                                                class="badge rounded-pill {{ $item['badge_class'] }} px-2 py-1 fw-semibold small">
                                                 {{ $item['badge'] }}
                                             </span>
                                             <span
-                                                class="badge rounded-pill bg-success-subtle text-success px-2 py-1 fw-medium">
+                                                class="badge rounded-pill bg-success-subtle text-success px-2 py-1 fw-medium small">
                                                 <i class="bi bi-check-circle me-1"></i>Terverifikasi
                                             </span>
                                         </div>
 
-                                        <h3 class="fw-bold text-dark mb-1">{{ $item['nama'] }}</h3>
-                                        <div class="fw-bold text-primary fs-5 mb-2">{{ $item['harga'] }}</div>
+                                        <h3 class="fw-bold fs-5 text-dark mb-1">{{ $item['nama'] }}</h3>
+                                        <div class="fw-semibold text-primary small mb-1">{{ $item['harga'] }}</div>
 
                                         <div class="text-secondary small mb-1">
-                                            {{ $item['tanggal'] }} &bull; <i
-                                                class="bi bi-eye me-1"></i>{{ $item['dilihat'] }} kali
+                                            {{ $item['tanggal'] }} &bull;
+                                            <i class="bi bi-eye me-1"></i>{{ $item['dilihat'] }} kali
                                         </div>
-                                        <div class="text-secondary small">
+                                        <div class="text-secondary small text-break">
                                             <strong class="text-dark">NIB:</strong> {{ $item['nib'] }}
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Filosofi Logo -->
-                                <div class="mb-4">
-                                    <h6 class="fw-bold text-dark mb-2">Filosofi Logo</h6>
-                                    <p class="text-secondary small mb-0" style="line-height: 1.7">
+                                {{-- Filosofi Logo --}}
+                                <div class="mb-3">
+                                    <h4 class="fw-bold small text-dark mb-1">Filosofi Logo</h4>
+                                    <p class="text-secondary small mb-0" style="line-height: 1.6; text-align: justify;">
                                         {{ $item['filosofi'] }}
                                     </p>
                                 </div>
 
-                                <!-- Latar Belakang -->
-                                <div class="mb-4">
-                                    <h6 class="fw-bold text-dark mb-2">Latar Belakang</h6>
-                                    <p class="text-secondary small mb-0" style="line-height: 1.7">
+                                {{-- Latar Belakang --}}
+                                <div class="mb-3">
+                                    <h4 class="fw-bold small text-dark mb-1">Latar Belakang</h4>
+                                    <p class="text-secondary small mb-0" style="line-height: 1.6; text-align: justify;">
                                         {{ $item['latar_belakang'] }}
                                     </p>
                                 </div>
 
-                                <!-- Tim Pengembang -->
+                                {{-- Tim Pengembang --}}
                                 <div>
-                                    <h6 class="fw-bold text-dark mb-2">Tim {{ $item['instansi'] }}</h6>
-                                    <p class="text-secondary small mb-0" style="line-height: 1.7">
+                                    <h4 class="fw-bold small text-dark mb-1">Tim {{ $item['instansi'] }}</h4>
+                                    <p class="text-secondary small mb-0" style="line-height: 1.6; text-align: justify;">
                                         {{ $item['tim'] }}
                                     </p>
                                 </div>
@@ -447,24 +464,23 @@
                         </div>
                     </div>
 
-                    <!-- Footer Modal: Instagram & WhatsApp -->
+                    {{-- Footer Modal: Instagram & WhatsApp --}}
                     <div
-                        class="modal-footer border-top border-light-subtle px-4 px-lg-5 py-3 d-flex justify-content-between flex-wrap gap-2">
-                        <a href="#" target="_blank"
-                            class="btn btn-outline-secondary btn-sm px-3 py-2 rounded-2 d-inline-flex align-items-center gap-2">
+                        class="modal-footer border-top border-light-subtle px-3 px-lg-4 py-2 d-flex flex-column flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-2">
+                        <a href="#" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center justify-content-center gap-2">
                             <i class="bi bi-instagram"></i>
                             <span>Instagram</span>
                         </a>
 
-                        <div class="d-flex gap-2">
+                        <div class="d-flex flex-column flex-sm-row gap-2">
                             <a href="https://wa.me/6281807523841?text={{ urlencode('Halo, saya tertarik dengan produk inovasi: ' . $item['nama']) }}"
-                                target="_blank"
-                                class="btn btn-outline-success btn-sm px-3 py-2 rounded-2 d-inline-flex align-items-center gap-2">
+                                target="_blank" rel="noopener noreferrer"
+                                class="btn btn-outline-success btn-sm d-inline-flex align-items-center justify-content-center gap-2">
                                 <i class="bi bi-whatsapp"></i>
                                 <span>Hubungi via WhatsApp</span>
                             </a>
-                            <button type="button" class="btn btn-secondary btn-sm px-3 py-2 rounded-2"
-                                data-bs-dismiss="modal">
+                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">
                                 Tutup
                             </button>
                         </div>
@@ -474,153 +490,93 @@
         </div>
     @endforeach
 
-     <!-- Get To Know Our Brand! -->
-    <section id="tim" class="py-5" style="background-color: #ffffff; scroll-margin-top: 72px">
+    {{-- Get To Know Our Brand --}}
+    <section id="tim" class="py-4 py-md-5 bg-white" style="scroll-margin-top: 72px;">
         <div class="container">
-            <div class="mb-4 pb-2">
-                <span class="badge rounded-pill text-primary bg-primary-subtle px-3 py-2 mb-3 fw-semibold">
+            <div class="mb-3 mb-md-4 pb-2 border-bottom border-light-subtle">
+                <span class="badge rounded-pill text-primary bg-primary-subtle px-3 py-2 mb-2 fw-semibold small">
                     Our Brand
                 </span>
-                <h2 class="fw-bold hero-title text-dark mb-2">
+                <h2 class="fw-bold fs-5 text-dark mb-1">
                     Get To Know Our Brand
                 </h2>
-                <p class="text-secondary mb-0">
+                <p class="text-secondary small mb-0" style="text-align: justify;">
                     Brand yang kita kembangkan di Sanggar Konversi Energi.
                 </p>
             </div>
 
-            <div class="row g-4">
-                <!-- Badoogi -->
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card h-100 rounded-1 border border-light-subtle shadow-none 
-                    justify-content-center align-items-center">
+            <div class="row g-3 g-md-4">
+                @foreach ($brandList as $brand)
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div
+                            class="card h-100 rounded-2 border border-light-subtle shadow-none align-items-center p-3 p-lg-4">
+                            <div class="ratio ratio-1x1 overflow-hidden mb-3 rounded-circle border border-light-subtle"
+                                style="max-width: 170px;">
+                                <img src="{{ asset('img/' . $brand['logo']) }}" alt="Logo {{ $brand['nama'] }}"
+                                    class="w-100 h-100 object-fit-cover">
+                            </div>
 
-                        <div style= "height: 330px; overflow: hidden;">
-                            <img src="{{ asset('img/logoBadoogi.jpeg') }}"
-                            alt="Logo Badoogi" 
-                            class="rounded-cirle"
-                            style="width: 330px; height: 330px; object-fit: cover;">
+                            <div class="card-body p-0 d-flex flex-column w-100 min-w-0">
+                                <h3 class="fw-bold fs-6 text-dark mb-1 text-center">
+                                    {{ $brand['nama'] }}
+                                </h3>
+                                <p class="text-secondary small mb-0" style="line-height: 1.6; text-align: justify;">
+                                    {{ $brand['deskripsi'] }}
+                                </p>
+                            </div>
                         </div>
-
-                    
-                        <div class="card-body p-4 d-flex flex-column">
-
-                            <h5 class="fw-bold fs-5 text-dark mb-2 text-center" style="line-height: 1.35">
-                                Badoogi
-                            </h5>
-
-                            <p class="text-secondary small mb-0" style="line-height: 1.65; text-align: justify;">
-                                Deskripsi singkat peran, fokus bidang, atau anggota tim Vanguard
-                                dalam riset dan pengembangan proyek energi.
-                            </p>
-                        </div>
-
                     </div>
-                </div>
-
-                <!-- Green Vanguard -->
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card h-100 rounded-1 border border-light-subtle shadow-none 
-                    justify-content-center align-items-center">
-
-                        <div style= "height: 330px; overflow: hidden;">
-                            <img src="{{ asset('img/logoGV.png') }}"
-                            alt="Logo Green Vanguard" 
-                            class="rounded-cirle"
-                            style="width: 330px; height: 330px; object-fit: cover;">
-                        </div>
-
-                        <div class="card-body p-4 d-flex flex-column">
-
-                            <h5 class="fw-bold fs-5 text-dark mb-2 text-center" style="line-height: 1.35">
-                                Green Vanguard
-                            </h5>
-
-                            <p class="text-secondary small mb-0" style="line-height: 1.65; text-align: justify;">
-                                Deskripsi singkat peran, fokus bidang, atau anggota tim Vanguard
-                                dalam riset dan pengembangan proyek energi.
-                            </p>
-                        </div>
-
-
-                    </div>
-                </div>
-
-                <!-- Badoogi -->
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card h-100 rounded-1 border border-light-subtle shadow-none 
-                    justify-content-center align-items-center">
-
-                        <div style= "height: 330px; overflow: hidden;">
-                            <img src="{{ asset('img/logoBadoogi.jpeg') }}"
-                            alt="Logo Badoogi" 
-                            class="rounded-cirle"
-                            style="width: 330px; height: 330px; object-fit: cover;">
-                        </div>
-
-                         <div class="card-body p-4 d-flex flex-column">
-
-                            <h5 class="fw-bold fs-5 text-dark mb-2 text-center" style="line-height: 1.35">
-                                Vanguard
-                            </h5>
-
-                            <p class="text-secondary small mb-0" style="line-height: 1.65; text-align: justify;">
-                                Deskripsi singkat peran, fokus bidang, atau anggota tim Vanguard
-                                dalam riset dan pengembangan proyek energi.
-                            </p>
-                        </div>
-
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </section>
-
 @endsection
 
 @push('scripts')
     <script>
-        const filterButtons = document.querySelectorAll(".filter-btn");
-        const inovasiCards = document.querySelectorAll(".inovasi-card-item");
+        (() => {
+            const filterButtons = document.querySelectorAll('#filterKategori .filter-btn');
+            const cards = document.querySelectorAll('#gridInovasi .inovasi-card-item');
 
-        filterButtons.forEach((btn) => {
-            btn.addEventListener("click", () => {
-                const selectedCategory = btn.dataset.category;
+            filterButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const selected = btn.dataset.category;
 
-                filterButtons.forEach((b) => {
-                    b.classList.remove("btn-primary");
-                    b.classList.add("btn-outline-secondary");
-                });
-                btn.classList.remove("btn-outline-secondary");
-                btn.classList.add("btn-primary");
+                    filterButtons.forEach((b) => {
+                        const isActive = b === btn;
+                        b.classList.toggle('btn-primary', isActive);
+                        b.classList.toggle('btn-outline-secondary', !isActive);
+                    });
 
-                inovasiCards.forEach((card) => {
-                    const cardCategory = card.dataset.category;
-                    const match = selectedCategory === "Semua" || cardCategory === selectedCategory;
-                    card.classList.toggle("d-none", !match);
+                    cards.forEach((card) => {
+                        const match = selected === 'Semua' || card.dataset.category === selected;
+                        card.classList.toggle('d-none', !match);
+                    });
                 });
             });
-        });
 
-        document.querySelectorAll(".thumb-btn").forEach((thumb) => {
-            thumb.addEventListener("click", () => {
-                const modalId = thumb.dataset.targetModal;
-                const modalEl = document.getElementById("modal-" + modalId);
-                if (!modalEl) return;
+            // Opsional: ganti border aktif thumbnail di dalam modal
+            document.querySelectorAll('.thumb-btn').forEach((thumb) => {
+                thumb.addEventListener('click', () => {
+                    const modalId = thumb.dataset.targetModal;
+                    const modal = document.getElementById(`modal-${modalId}`);
+                    if (!modal) return;
 
-                modalEl.querySelectorAll(".thumb-btn").forEach((btn) => {
-                    btn.classList.remove("border-primary", "border-2");
-                    btn.classList.add("border-light-subtle");
+                    modal.querySelectorAll('.thumb-btn').forEach((t) => {
+                        t.classList.remove('border-primary', 'border-2');
+                        t.classList.add('border-light-subtle');
+                    });
+
+                    thumb.classList.remove('border-light-subtle');
+                    thumb.classList.add('border-primary', 'border-2');
+
+                    const thumbImg = thumb.querySelector('img');
+                    const mainImg = modal.querySelector(`#main-img-${modalId}`);
+                    if (thumbImg && mainImg) {
+                        mainImg.src = thumbImg.src;
+                    }
                 });
-                thumb.classList.remove("border-light-subtle");
-                thumb.classList.add("border-primary", "border-2");
-
-                const thumbImg = thumb.querySelector("img");
-                const mainImg = document.getElementById("main-img-" + modalId);
-                if (thumbImg && mainImg) {
-                    mainImg.src = thumbImg.src;
-                }
             });
-        });
+        })();
     </script>
 @endpush
