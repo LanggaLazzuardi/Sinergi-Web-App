@@ -62,9 +62,16 @@
 @endphp
 
 @section('content')
-    {{-- Prestasi --}}
     <section class="py-4 py-md-5">
         <div class="container">
+            <div class="mb-3">
+                <a href="{{ route('home') }}#beranda"
+                    class="link-secondary text-decoration-none small d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-arrow-left"></i>
+                    <span>Kembali ke Beranda</span>
+                </a>
+            </div>
+
             <div class="mb-4 pb-2 border-bottom border-light-subtle">
                 <span class="badge rounded-pill text-primary bg-primary-subtle px-3 py-2 mb-2 fw-semibold small">
                     Prestasi
@@ -80,11 +87,9 @@
             <div class="row g-3 g-md-4">
                 @foreach ($prestasiList as $item)
                     <div class="col-12 col-sm-6 col-lg-4">
-                        <div
-                            class="card h-100 rounded-2 border border-light-subtle shadow-none p-3 p-lg-4 d-flex flex-column min-w-0">
+                        <div class="card h-100 rounded-2 border border-light-subtle shadow-none p-3 p-lg-4 d-flex flex-column min-w-0">
                             <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
-                                <span
-                                    class="badge rounded-pill bg-light text-dark border border-light-subtle px-2 py-1 small">
+                                <span class="badge rounded-pill bg-light text-dark border border-light-subtle px-2 py-1 small">
                                     {{ $item['tahun'] }}
                                 </span>
                                 <div class="rounded-circle bg-warning-subtle text-warning-emphasis d-flex align-items-center justify-content-center flex-shrink-0"
@@ -94,8 +99,7 @@
                             </div>
 
                             <div class="mb-2">
-                                <span
-                                    class="badge {{ $item['badge_class'] }} fw-semibold text-uppercase rounded-1 px-2 py-1">
+                                <span class="badge {{ $item['badge_class'] }} fw-semibold text-uppercase rounded-1 px-2 py-1">
                                     {{ $item['tingkat'] }}
                                 </span>
                             </div>
@@ -113,7 +117,6 @@
         </div>
     </section>
 
-    {{-- Jejak Alumni --}}
     <section class="pt-2 pb-4 pb-md-5">
         <div class="container">
             <h2 class="fw-bold fs-5 text-dark mb-3">Jejak Alumni</h2>
@@ -121,8 +124,7 @@
             <div class="row g-3 g-md-4">
                 @foreach ($alumniList as $alumni)
                     <div class="col-12 col-sm-6 col-lg-4">
-                        <div
-                            class="card h-100 rounded-2 border border-light-subtle shadow-none p-3 p-lg-4 d-flex flex-column min-w-0">
+                        <div class="card h-100 rounded-2 border border-light-subtle shadow-none p-3 p-lg-4 d-flex flex-column min-w-0">
                             <div class="d-flex align-items-center gap-3 mb-3">
                                 <div class="rounded-circle bg-primary-subtle text-primary fw-bold d-flex align-items-center justify-content-center flex-shrink-0 small"
                                     style="width: 44px; height: 44px;">
