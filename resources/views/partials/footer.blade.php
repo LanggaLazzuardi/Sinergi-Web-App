@@ -39,7 +39,7 @@
                 <h2 class="fw-bold text-uppercase text-dark small mb-2">Sosial Media</h2>
                 <ul class="list-unstyled text-secondary small d-flex flex-column gap-1 mb-0">
                     <li>
-                        <a href="#" target="_blank" rel="noopener noreferrer"
+                        <a href="https://www.instagram.com/sinergi_sanggar_konversienergy?avpt=MTl0a2JwcmsyNTJ0MQ==" target="_blank" rel="noopener noreferrer"
                             class="link-secondary text-decoration-none d-inline-flex align-items-center gap-1">
                             <i class="bi bi-instagram"></i>
                             <span>Instagram</span>
@@ -48,15 +48,15 @@
                     <li>
                         <a href="https://wa.me/6281807523841" target="_blank" rel="noopener noreferrer"
                             class="link-secondary text-decoration-none d-inline-flex align-items-center gap-1">
-                            <i class="bi bi-whatsapp"></i>
-                            <span>WhatsApp</span>
+                            <i class="bi bi-twitter"></i>
+                            <span>Twitter</span>
                         </a>
                     </li>
                     <li>
                         <a href="mailto:sinergikonversienergi@gmail.com"
                             class="link-secondary text-decoration-none d-inline-flex align-items-center gap-1">
-                            <i class="bi bi-envelope"></i>
-                            <span>Email</span>
+                            <i class="bi bi-facebook"></i>
+                            <span>Facebook</span>
                         </a>
                     </li>
                 </ul>

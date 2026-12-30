@@ -20,7 +20,7 @@
                     </span>
 
                     <h1 class="fw-bold fs-3 text-dark mb-2" style="line-height: 1.3;">
-                        Wadah Pelajar Berinovasi untuk Energi &amp; Masa Depan Berkelanjutan.
+                        Wadah Pelajar Berinovasi untuk Energi &amp; Masa Depan Berkelanjutan
                     </h1>
 
                     <p class="text-secondary small mb-3" style="line-height: 1.65; text-align: justify;">
@@ -59,7 +59,7 @@
                     </span>
 
                     <h2 class="fw-bold fs-4 text-dark mb-3" style="line-height: 1.3;">
-                        Ruang kecil untuk gagasan energi yang besar.
+                        Ruang kecil untuk gagasan energi yang besar
                     </h2>
 
                     <p class="text-secondary small mb-3" style="line-height: 1.65; text-align: justify;">
@@ -138,7 +138,7 @@
                         <div class="text-dark fw-semibold fs-2 lh-1 mb-1">200+</div>
                         <div class="text-dark fw-medium fs-6 fs-md-5 mb-2">Pelajar Aktif</div>
                         <p class="text-secondary small mb-0" style="line-height: 1.55; text-align: justify;">
-                            Total pelajar yang telah bergabung dan mengikuti pembinaan di sanggar.
+                            Total pelajar yang telah bergabung dan mengikuti pembinaan di sanggar
                         </p>
                     </div>
                 </div>
@@ -149,7 +149,7 @@
                         <div class="text-dark fw-semibold fs-2 lh-1 mb-1">60+</div>
                         <div class="text-dark fw-medium fs-6 fs-md-5 mb-2">Program &amp; Event</div>
                         <p class="text-secondary small mb-0" style="line-height: 1.55; text-align: justify;">
-                            Total pelatihan, workshop, pameran, dan proyek sosial yang terlaksana.
+                            Total pelatihan, workshop, pameran, dan proyek sosial yang terlaksana
                         </p>
                     </div>
                 </div>
@@ -182,7 +182,7 @@
 
                 <div class="col-12 col-lg-7 text-start min-w-0">
                     <h2 class="fw-bold fs-4 text-dark mb-3">
-                        Harapan dan Komitmen Kami.
+                        Harapan dan Komitmen Kami
                     </h2>
 
                     <p class="text-secondary small mb-2" style="line-height: 1.65; text-align: justify;">
@@ -213,9 +213,9 @@
                     </div>
 
                     <div class="pt-2 border-top border-light-subtle">
-                        <div class="fw-bold text-dark small">[Nama Ketua / Pembina Sanggar]</div>
+                        <div class="fw-bold text-dark small">M Wafirul Hadi</div>
                         <div class="text-secondary small">
-                            Ketua / Pembina SINERGI — Sanggar Konversi Energi
+                            Founder SINERGI — Sanggar Konversi Energi
                         </div>
                     </div>
                 </div>
@@ -282,7 +282,7 @@
                         <div class="card-body p-3 p-lg-4 d-flex flex-column">
                             <h3 class="fs-6 fw-bold text-dark mb-2">Badoogi</h3>
                             <p class="text-secondary small mb-0" style="line-height: 1.6; text-align: justify;">
-                                Deskripsi singkat peran, fokus bidang, atau anggota tim Badoogi dalam kolaborasi dan eksekusi karya.
+                                Deskripsi singkat peran, fokus bidang, atau anggota tim Badoogi dalam kolaborasi dan eksekusi karya
                             </p>
                         </div>
                     </div>
@@ -290,6 +290,119 @@
             </div>
         </div>
     </section>
+
+    {{-- SECTION VIDEO YOUTUBE --}}
+<section id="video" class="py-5 bg-light">
+    <div class="container">
+
+        <div class="text-center mb-4">
+            <span class="text-primary fw-semibold">Dokumentasi SINERGI</span>
+            <h2 class="fw-bold mt-2">Video Kegiatan Kami</h2>
+            <p class="text-muted">
+                Kenali lebih dekat kegiatan, pelatihan, dan karya inovasi energi terbarukan SINERGI.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            {{-- Video 1 --}}
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="ratio ratio-16x9">
+                        <iframe
+                            src="https://www.youtube.com/embed/ID_VIDEO_1"
+                            title="Video SINERGI 1"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold">Profil SINERGI</h5>
+                        <p class="text-muted mb-0">
+                            Mengenal lebih dekat Sanggar Konversi Energi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Video 2 --}}
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="ratio ratio-16x9">
+                        <iframe
+                            src="https://www.youtube.com/embed/ID_VIDEO_2"
+                            title="Video SINERGI 2"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold">Kegiatan Pelatihan</h5>
+                        <p class="text-muted mb-0">
+                            Dokumentasi kegiatan pelatihan SINERGI.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Video 3 --}}
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="ratio ratio-16x9">
+                        <iframe
+                            src="https://www.youtube.com/embed/ID_VIDEO_3"
+                            title="Video SINERGI 3"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold">Inovasi Energi</h5>
+                        <p class="text-muted mb-0">
+                            Karya dan inovasi teknologi energi terbarukan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- Jejak Prestasi & Kolaborasi -->
+    <section class="py-5 bg-white">
+    <div class="container text-center mb-4">
+
+        <h2 class="fw-bold text-dark">
+            Jejak Prestasi & Kolaborasi
+        </h2>
+
+        <p class="text-secondary">
+            Bersama lembaga, organisasi, dan mitra dalam perjalanan Sinergi.
+        </p>
+
+    </div>
+
+    <div class="logo-slider">
+    <div class="logo-track">
+
+        @foreach(config('logo.list') as $logo)
+            <div class="logo-item">
+                <img src="{{ asset('img/partners/' . $logo) }}"
+                     alt="Logo mitra SINERGI">
+            </div>
+        @endforeach
+
+        <!-- Duplikasi untuk membuat gerakan tanpa putus -->
+        @foreach(config('logo.list') as $logo)
+            <div class="logo-item" aria-hidden="true">
+                <img src="{{ asset('img/partners/' . $logo) }}"
+                     alt="">
+            </div>
+        @endforeach
+
+    </div>
+</div>
+
+    </section>
+    
 @endsection
 
 @push('scripts')

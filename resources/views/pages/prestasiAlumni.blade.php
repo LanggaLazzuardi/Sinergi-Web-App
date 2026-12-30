@@ -38,15 +38,29 @@
 
     $alumniList = [
         [
-            'inisial' => 'RP',
-            'nama' => 'Rizky Pratama',
-            'angkatan' => 'Alumni 2019',
+            'inisial' => 'ATZ',
+            'nama' => 'Muhammad F',
+            'angkatan' => 'Alumni 2025',
             'profil' => 'Kini bekerja sebagai teknisi instalasi PLTS di sebuah perusahaan energi swasta.',
             'kiprah' => 'Memasang sistem surya untuk puluhan rumah warga dan sekolah di pedesaan.',
         ],
         [
-            'inisial' => 'AN',
-            'nama' => 'Anindya Putri',
+            'inisial' => 'MAN',
+            'nama' => 'Muhammad Alfian Noer',
+            'angkatan' => 'Alumni 2020',
+            'profil' => 'Mahasiswi teknik elektro yang fokus pada sistem penyimpanan energi.',
+            'kiprah' => 'Juara pada kompetisi karya tulis ilmiah bidang energi terbarukan.',
+        ],
+        [
+            'inisial' => 'MAN',
+            'nama' => 'Muhammad Alfian Noer',
+            'angkatan' => 'Alumni 2020',
+            'profil' => 'Mahasiswi teknik elektro yang fokus pada sistem penyimpanan energi.',
+            'kiprah' => 'Juara pada kompetisi karya tulis ilmiah bidang energi terbarukan.',
+        ],
+        [
+            'inisial' => 'MAN',
+            'nama' => 'Muhammad Alfian Noer',
             'angkatan' => 'Alumni 2020',
             'profil' => 'Mahasiswi teknik elektro yang fokus pada sistem penyimpanan energi.',
             'kiprah' => 'Juara pada kompetisi karya tulis ilmiah bidang energi terbarukan.',
@@ -57,6 +71,13 @@
             'angkatan' => 'Alumni 2021',
             'profil' => 'Pendiri usaha kecil pengolahan limbah organik menjadi energi dan pupuk.',
             'kiprah' => 'Menjadi mentor muda untuk peserta baru di sanggar.',
+        ],
+        [
+            'inisial' => 'MAN',
+            'nama' => 'Muhammad Alfian Noer',
+            'angkatan' => 'Alumni 2020',
+            'profil' => 'Mahasiswi teknik elektro yang fokus pada sistem penyimpanan energi.',
+            'kiprah' => 'Juara pada kompetisi karya tulis ilmiah bidang energi terbarukan.',
         ],
     ];
 @endphp
@@ -97,7 +118,7 @@
                                     <i class="bi bi-award small"></i>
                                 </div>
                             </div>
-
+                            
                             <div class="mb-2">
                                 <span class="badge {{ $item['badge_class'] }} fw-semibold text-uppercase rounded-1 px-2 py-1">
                                     {{ $item['tingkat'] }}

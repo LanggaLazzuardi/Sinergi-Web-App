@@ -12,7 +12,7 @@
             <span class="navbar-toggler-icon" style="width: 1.25rem; height: 1.25rem"></span>
         </button>
 
-        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <div class="collapse navbar-collapse show" id="navbarNavDropdown">
             <ul class="navbar-nav ms-auto gap-1 gap-lg-2 mt-2 mt-lg-0">
                 <li class="nav-item">
                     <a id="nav-beranda"
