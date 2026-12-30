@@ -1,0 +1,80 @@
+
+/* Perbaikan ukuran navbar SINERGI */
+#mainNavbar {
+    min-height: unset;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+#mainNavbar .container {
+    min-height: 72px;
+}
+
+#mainNavbar .navbar-brand img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+#mainNavbar .navbar-nav .nav-link {
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+#mainNavbar .navbar-toggler {
+    font-size: 1rem;
+}
+
+@media (min-width: 992px) {
+    #navbarNavDropdown {
+        display: flex !important;
+    }
+}
+
+.logo-slider {
+    overflow: hidden;
+    width: 100%;
+    padding: 20px 0;
+}
+
+.logo-track {
+    display: flex;
+    width: max-content;
+    animation: logo-scroll 60s linear infinite;
+}
+
+.logo-item {
+    width: 180px;
+    height: 100px;
+    padding: 15px 25px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-item img {
+    max-width: 100%;
+    max-height: 70px;
+    object-fit: contain;
+}
+
+.logo-slider:hover .logo-track {
+    animation-play-state: paused;
+}
+
+@keyframes logo-scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo-track {
+        animation: none;
+    }
+}
+
