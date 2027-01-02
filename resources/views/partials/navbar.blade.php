@@ -2,8 +2,9 @@
     <div class="container">
         <a class="navbar-brand fw-bold d-flex align-items-center gap-2 py-0" style="font-size: 0.95rem"
             href="{{ route('home') }}#beranda">
-            <img src="{{ asset('img/images.png') }}" alt="Logo Sinergi" height="40"
-                class="rounded object-fit-cover flex-shrink-0" />
+            <img src="{{ asset('img/images.png') }}" alt="Logo Sinergi"
+                class="rounded object-fit-cover flex-shrink-0"
+                style="height: clamp(32px, 4vw, 40px); width: auto;" />
         </a>
 
         <button class="navbar-toggler border-0 shadow-none p-1" type="button" data-bs-toggle="collapse"
@@ -12,7 +13,7 @@
             <span class="navbar-toggler-icon" style="width: 1.25rem; height: 1.25rem"></span>
         </button>
 
-        <div class="collapse navbar-collapse show" id="navbarNavDropdown">
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
             <ul class="navbar-nav ms-auto gap-1 gap-lg-2 mt-2 mt-lg-0">
                 <li class="nav-item">
                     <a id="nav-beranda"
